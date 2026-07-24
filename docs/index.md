@@ -25,6 +25,12 @@ NutriCore documentation is organized around architecture, security, development 
 |---|---|
 | [Security Model](security/security-model.md) | Authentication, authorization, roles, access control, file security, chat security, and audit direction |
 
+## Services
+
+| Document | Description |
+|---|---|
+| [Auth Service Plan](services/auth-service-plan.md) | Initial implementation direction for authentication, tokens, roles, permissions, and security workflows |
+
 ## Development
 
 | Document | Description |
