@@ -29,6 +29,8 @@ The initial local environment includes:
 | MinIO | S3-compatible object storage for uploaded files and generated documents |
 | Redis | Token/session/cache direction where needed |
 | MailHog | Local email testing |
+| Prometheus | Local metrics collection direction |
+| Grafana | Local observability dashboard direction |
 
 ## PostgreSQL
 
@@ -120,8 +122,8 @@ Planned local observability:
 
 - Health checks
 - Application metrics
-- Prometheus scraping direction
-- Grafana dashboards direction
+- Prometheus scraping
+- Grafana dashboards
 - Structured logging direction
 
 Observability should be introduced gradually as services are implemented.
@@ -218,6 +220,8 @@ The reset script removes local dependency data. Use it when you need a clean loc
 | Redis | `localhost:6379` |
 | MailHog SMTP | `localhost:1025` |
 | MailHog UI | `http://localhost:8025` |
+| Prometheus | `http://localhost:9090` |
+| Grafana | `http://localhost:3000` |
 
 ## Environment Variables
 
@@ -243,6 +247,10 @@ RABBITMQ_DEFAULT_USER=nutricore
 RABBITMQ_DEFAULT_PASS=nutricore
 MINIO_ROOT_USER=nutricore
 MINIO_ROOT_PASSWORD=nutricore-local-password
+PROMETHEUS_PORT=9090
+GRAFANA_PORT=3000
+GRAFANA_ADMIN_USER=nutricore
+GRAFANA_ADMIN_PASSWORD=nutricore-local-password
 ```
 
 ## Port Direction
@@ -260,6 +268,8 @@ Suggested local ports:
 | Redis | 6379 |
 | MailHog SMTP | 1025 |
 | MailHog UI | 8025 |
+| Prometheus | 9090 |
+| Grafana | 3000 |
 
 Ports may change if conflicts appear.
 
@@ -274,6 +284,4 @@ Ports may change if conflicts appear.
 
 ## Future Local Infrastructure Work
 
-A future infrastructure task should add:
-
-- Basic Prometheus and Grafana configuration
+Future infrastructure tasks should add service metrics endpoints, Grafana dashboard provisioning, and structured log aggregation as backend services are implemented.

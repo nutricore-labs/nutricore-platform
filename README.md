@@ -46,7 +46,7 @@ Service implementation repositories can be added as service boundaries become st
 | [Security Model](docs/security/security-model.md) | Authentication, authorization, roles, file security, chat security, and access control |
 | [API Guidelines](docs/architecture/api-guidelines.md) | REST API conventions, versioning, validation, error format, and review checklist |
 | [Event-Driven Communication](docs/architecture/event-driven-communication.md) | RabbitMQ direction, event ownership, reliability, retry strategy, and async workflows |
-| [Local Development](docs/development/local-development.md) | Planned Docker-based local development environment |
+| [Local Development](docs/development/local-development.md) | Docker-based local development environment |
 | [Contributing](CONTRIBUTING.md) | Branch naming, commit style, pull requests, code review, and definition of done |
 
 ## Architecture Direction
@@ -56,6 +56,8 @@ NutriCore follows a modular-first architecture strategy.
 The platform starts with clear domain boundaries and evolves toward independently deployable services when those boundaries become stable. Service extraction is driven by business responsibility, data ownership, security requirements, communication patterns, and operational need.
 
 The goal is not to create microservices for the sake of technology. The goal is to design a system that can grow without becoming unclear, tightly coupled, or difficult to operate.
+
+For the planned platform architecture view, see the [Architecture Overview](docs/architecture/overview.md).
 
 ## Planned Platform Capabilities
 
@@ -127,6 +129,7 @@ Current focus:
 - API and event communication guidelines
 - Local development planning
 - CI and repository quality checks
+- Service implementation planning
 
 ## Project Philosophy
 

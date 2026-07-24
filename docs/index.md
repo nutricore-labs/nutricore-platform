@@ -9,8 +9,10 @@ NutriCore documentation is organized around architecture, security, development 
 | Document | Description |
 |---|---|
 | [Roadmap](roadmap.md) | Product and engineering milestones for the platform |
+| [Service Creation Order](planning/service-creation-order.md) | Planned order and reasoning for creating future service repositories |
 | [Architecture Overview](architecture/overview.md) | High-level platform architecture, core domains, communication direction, and engineering principles |
 | [Service Map](architecture/service-map.md) | Planned service boundaries, responsibilities, data ownership, and communication patterns |
+| [Architecture Diagram](assets/architecture-diagram.png) | Planned platform architecture diagram |
 
 ## Architecture
 
@@ -25,11 +27,19 @@ NutriCore documentation is organized around architecture, security, development 
 |---|---|
 | [Security Model](security/security-model.md) | Authentication, authorization, roles, access control, file security, chat security, and audit direction |
 
+## Services
+
+| Document | Description |
+|---|---|
+| [Auth Service Plan](services/auth-service-plan.md) | Initial implementation direction for authentication, tokens, roles, permissions, and security workflows |
+| [User Service Plan](services/user-service-plan.md) | Initial implementation direction for profiles, professional-client relationships, and access validation |
+
 ## Development
 
 | Document | Description |
 |---|---|
-| [Local Development](development/local-development.md) | Planned Docker-based local development environment and infrastructure dependencies |
+| [Local Development](development/local-development.md) | Docker-based local development environment and infrastructure dependencies |
+| [Service Repository Template](development/service-repository-template.md) | Expected structure and conventions for future service repositories |
 | [Contributing](../CONTRIBUTING.md) | Branch naming, commit style, pull request expectations, code review guidelines, and definition of done |
 
 ## Architecture Decision Records
