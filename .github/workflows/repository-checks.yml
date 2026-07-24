@@ -26,14 +26,23 @@ jobs:
           test -d docs/adr
           test -d docs/security
           test -d docs/development
+          test -d docs/planning
+          test -d docs/services
 
       - name: Check required documentation
         run: |
+          test -f docs/index.md
           test -f docs/roadmap.md
           test -f docs/architecture/overview.md
           test -f docs/architecture/service-map.md
+          test -f docs/architecture/api-guidelines.md
+          test -f docs/architecture/event-driven-communication.md
           test -f docs/security/security-model.md
           test -f docs/development/local-development.md
+          test -f docs/development/service-repository-template.md
+          test -f docs/planning/service-creation-order.md
+          test -f docs/services/auth-service-plan.md
+          test -f docs/services/user-service-plan.md
           test -f docs/adr/0001-use-platform-oriented-repository-structure.md
           test -f docs/adr/0002-start-with-modular-boundaries.md
 

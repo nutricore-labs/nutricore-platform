@@ -37,7 +37,7 @@ NutriCore documentation is organized around architecture, security, development 
 
 | Document | Description |
 |---|---|
-| [Local Development](development/local-development.md) | Planned Docker-based local development environment and infrastructure dependencies |
+| [Local Development](development/local-development.md) | Docker-based local development environment and infrastructure dependencies |
 | [Service Repository Template](development/service-repository-template.md) | Expected structure and conventions for future service repositories |
 | [Contributing](../CONTRIBUTING.md) | Branch naming, commit style, pull request expectations, code review guidelines, and definition of done |
 

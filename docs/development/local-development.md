@@ -247,6 +247,10 @@ RABBITMQ_DEFAULT_USER=nutricore
 RABBITMQ_DEFAULT_PASS=nutricore
 MINIO_ROOT_USER=nutricore
 MINIO_ROOT_PASSWORD=nutricore-local-password
+PROMETHEUS_PORT=9090
+GRAFANA_PORT=3000
+GRAFANA_ADMIN_USER=nutricore
+GRAFANA_ADMIN_PASSWORD=nutricore-local-password
 ```
 
 ## Port Direction

@@ -46,7 +46,7 @@ Service implementation repositories can be added as service boundaries become st
 | [Security Model](docs/security/security-model.md) | Authentication, authorization, roles, file security, chat security, and access control |
 | [API Guidelines](docs/architecture/api-guidelines.md) | REST API conventions, versioning, validation, error format, and review checklist |
 | [Event-Driven Communication](docs/architecture/event-driven-communication.md) | RabbitMQ direction, event ownership, reliability, retry strategy, and async workflows |
-| [Local Development](docs/development/local-development.md) | Planned Docker-based local development environment |
+| [Local Development](docs/development/local-development.md) | Docker-based local development environment |
 | [Contributing](CONTRIBUTING.md) | Branch naming, commit style, pull requests, code review, and definition of done |
 
 ## Architecture Direction
@@ -127,6 +127,7 @@ Current focus:
 - API and event communication guidelines
 - Local development planning
 - CI and repository quality checks
+- Service implementation planning
 
 ## Project Philosophy
 
