@@ -101,6 +101,19 @@ NutriCore follows an issue-based and pull-request based workflow:
 
 For details, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Local Development
+
+NutriCore provides a Docker Compose setup for local infrastructure dependencies.
+
+```sh
+cp .env.example .env
+docker compose up -d
+docker compose ps
+docker compose down
+```
+
+For the full local setup guide, see [Local Development](docs/development/local-development.md).
+
 ## Current Status
 
 NutriCore is in the platform foundation phase.
