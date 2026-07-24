@@ -12,6 +12,7 @@ NutriCore documentation is organized around architecture, security, development 
 | [Service Creation Order](planning/service-creation-order.md) | Planned order and reasoning for creating future service repositories |
 | [Architecture Overview](architecture/overview.md) | High-level platform architecture, core domains, communication direction, and engineering principles |
 | [Service Map](architecture/service-map.md) | Planned service boundaries, responsibilities, data ownership, and communication patterns |
+| [Architecture Diagram](assets/architecture-diagram.png) | Planned platform architecture diagram |
 
 ## Architecture
 

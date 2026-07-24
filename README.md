@@ -57,6 +57,8 @@ The platform starts with clear domain boundaries and evolves toward independentl
 
 The goal is not to create microservices for the sake of technology. The goal is to design a system that can grow without becoming unclear, tightly coupled, or difficult to operate.
 
+For the planned platform architecture view, see the [Architecture Overview](docs/architecture/overview.md).
+
 ## Planned Platform Capabilities
 
 - Identity and access management

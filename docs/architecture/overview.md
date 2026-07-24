@@ -91,6 +91,12 @@ At a high level, the system contains:
 - Object storage for uploaded files
 - Observability stack for metrics, logs, and monitoring
 
+## Planned Architecture View
+
+The following diagram shows the intended long-term platform direction. It is a planning view, not a statement that every service, integration, provider, or deployment component is already implemented.
+
+![Planned NutriCore platform architecture](../assets/architecture-diagram.png)
+
 ## Communication Strategy
 
 NutriCore uses both synchronous and asynchronous communication patterns.
