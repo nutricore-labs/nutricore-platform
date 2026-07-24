@@ -9,10 +9,12 @@ NutriCore documentation is organized around architecture, security, development 
 | Document | Description |
 |---|---|
 | [Roadmap](roadmap.md) | Product and engineering milestones for the platform |
+| [Current Engineering Focus](planning/current-engineering-focus.md) | Current completed, active, and next engineering work |
 | [Service Creation Order](planning/service-creation-order.md) | Planned order and reasoning for creating future service repositories |
 | [Architecture Overview](architecture/overview.md) | High-level platform architecture, core domains, communication direction, and engineering principles |
 | [Service Map](architecture/service-map.md) | Planned service boundaries, responsibilities, data ownership, and communication patterns |
 | [Architecture Diagram](assets/architecture-diagram.png) | Planned platform architecture diagram |
+| [Diagram Alignment](architecture/diagram-alignment.md) | How to reconcile the planned diagram with service ownership docs |
 
 ## Architecture
 
@@ -26,13 +28,23 @@ NutriCore documentation is organized around architecture, security, development 
 | Document | Description |
 |---|---|
 | [Security Model](security/security-model.md) | Authentication, authorization, roles, access control, file security, chat security, and audit direction |
+| [Security Bootstrap Limitations](security/security-bootstrap-limitations.md) | Temporary security bootstrap limits and required replacement work |
 
 ## Services
 
 | Document | Description |
 |---|---|
 | [Auth Service Plan](services/auth-service-plan.md) | Initial implementation direction for authentication, tokens, roles, permissions, and security workflows |
+| [Auth Service Repository Plan](services/auth-service-repository-plan.md) | Plan for creating the future `nutricore-auth-service` repository |
+| [Auth Service MVP Implementation Plan](services/auth-service-mvp-plan.md) | Implementation slices for the first Auth Service work |
 | [User Service Plan](services/user-service-plan.md) | Initial implementation direction for profiles, professional-client relationships, and access validation |
+
+## Contracts
+
+| Document | Description |
+|---|---|
+| [Nutritionist Dashboard Backend Contract](contracts/nutritionist-dashboard-backend-contract.md) | Planned backend contract for the nutritionist dashboard |
+| [Auth Service OpenAPI](../openapi/auth-service.yaml) | Planned OpenAPI contract for the future Auth Service |
 
 ## Development
 
@@ -69,3 +81,4 @@ The current documentation focus is platform foundation:
 - API and event communication standards
 - Local development planning
 - Contribution workflow
+- Dashboard and Auth Service contract preparation
