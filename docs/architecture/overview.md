@@ -97,6 +97,8 @@ The following diagram shows the intended long-term platform direction. It is a p
 
 ![Planned NutriCore platform architecture](../assets/architecture-diagram.png)
 
+For notes about diagram scope, service naming, and how to handle differences between the visual diagram and written service map, see [Architecture Diagram Alignment](diagram-alignment.md).
+
 ## Communication Strategy
 
 NutriCore uses both synchronous and asynchronous communication patterns.
@@ -185,3 +187,4 @@ The main focus is:
 - Security model design
 - Development workflow setup
 - Local infrastructure planning
+- Dashboard and Auth Service contract preparation

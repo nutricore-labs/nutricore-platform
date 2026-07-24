@@ -10,6 +10,8 @@ The Auth Service is planned. It is not implemented yet.
 
 This plan should guide the first backend implementation work without implying that authentication already exists.
 
+The future service repository creation plan is documented in [Auth Service Repository Creation Plan](auth-service-repository-plan.md). The first implementation slices are documented in [Auth Service MVP Implementation Plan](auth-service-mvp-plan.md).
+
 ## Responsibilities
 
 The Auth Service owns:
@@ -84,6 +86,8 @@ Initial endpoint direction:
 | `GET` | `/api/v1/auth/me` | Return authenticated identity claims |
 
 Endpoint details should be refined when the backend service is implemented.
+
+The planned OpenAPI contract is tracked in [openapi/auth-service.yaml](../../openapi/auth-service.yaml).
 
 ## Data Ownership
 

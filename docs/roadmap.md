@@ -16,6 +16,9 @@ Focus: repository setup, architecture documentation, development workflow, and i
 - Create contribution and review guidelines
 - Add initial repository quality checks
 - Document the product and engineering roadmap
+- Provide runnable local infrastructure for platform dependencies
+
+Status: mostly complete for the current foundation phase.
 
 ## M2: Identity & Access
 
@@ -28,6 +31,11 @@ Focus: authentication, authorization, and secure access control.
 - Design JWT and refresh token strategy
 - Define service-to-service security direction
 - Prepare Auth Service architecture
+- Prepare Auth Service repository creation plan
+- Define the Auth Service OpenAPI contract
+- Replace temporary default security behavior before treating authentication as implemented
+
+Status: active planning. The Auth Service should be started as a separate repository when the first implementation slice begins.
 
 ## M3: Core Domain Workflows
 
@@ -38,8 +46,11 @@ Focus: client and nutrition professional workflows.
 - Define user profile model
 - Define nutrition professional profile model
 - Define client management workflows
+- Define the nutritionist dashboard backend contract
 - Define nutrition plan lifecycle
 - Define progress tracking capabilities
+
+Status: active for the nutritionist dashboard contract and upcoming backend service planning.
 
 ## M4: Communication & Scheduling
 

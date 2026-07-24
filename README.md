@@ -41,12 +41,16 @@ Service implementation repositories can be added as service boundaries become st
 |---|---|
 | [Documentation Index](docs/index.md) | Central navigation page for NutriCore technical documentation |
 | [Roadmap](docs/roadmap.md) | Product and engineering milestones |
+| [Current Engineering Focus](docs/planning/current-engineering-focus.md) | Current completed, active, and next engineering work |
 | [Architecture Overview](docs/architecture/overview.md) | High-level platform architecture |
 | [Service Map](docs/architecture/service-map.md) | Planned services, responsibilities, data ownership, and communication patterns |
+| [Diagram Alignment](docs/architecture/diagram-alignment.md) | How to read the planned architecture diagram against the service map |
 | [Security Model](docs/security/security-model.md) | Authentication, authorization, roles, file security, chat security, and access control |
+| [Security Bootstrap Limitations](docs/security/security-bootstrap-limitations.md) | Current temporary security limitations and replacement expectations |
 | [API Guidelines](docs/architecture/api-guidelines.md) | REST API conventions, versioning, validation, error format, and review checklist |
 | [Event-Driven Communication](docs/architecture/event-driven-communication.md) | RabbitMQ direction, event ownership, reliability, retry strategy, and async workflows |
 | [Local Development](docs/development/local-development.md) | Docker-based local development environment |
+| [Nutritionist Dashboard Backend Contract](docs/contracts/nutritionist-dashboard-backend-contract.md) | Planned backend contract for the first dashboard integration |
 | [Contributing](CONTRIBUTING.md) | Branch naming, commit style, pull requests, code review, and definition of done |
 
 ## Architecture Direction
@@ -58,6 +62,8 @@ The platform starts with clear domain boundaries and evolves toward independentl
 The goal is not to create microservices for the sake of technology. The goal is to design a system that can grow without becoming unclear, tightly coupled, or difficult to operate.
 
 For the planned platform architecture view, see the [Architecture Overview](docs/architecture/overview.md).
+
+The architecture diagram is a planning artifact. The [Diagram Alignment](docs/architecture/diagram-alignment.md) document explains how it should be read with the service map and MVP scope.
 
 ## Planned Platform Capabilities
 
@@ -130,6 +136,9 @@ Current focus:
 - Local development planning
 - CI and repository quality checks
 - Service implementation planning
+- Dashboard and Auth Service contract preparation
+
+The current active backend planning focus is summarized in [Current Engineering Focus](docs/planning/current-engineering-focus.md).
 
 ## Project Philosophy
 

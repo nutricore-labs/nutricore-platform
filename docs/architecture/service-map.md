@@ -21,6 +21,10 @@ Services should communicate through APIs or events. Direct access to another ser
 
 ## Planned Services
 
+The sections below describe planned logical service boundaries. They should not be read as a list of repositories that already exist.
+
+Service implementation repositories should be created gradually when a boundary has a first useful implementation slice. For the near-term order, see [Initial Service Creation Order](../planning/service-creation-order.md).
+
 ## API Gateway
 
 ### Responsibility
@@ -104,6 +108,8 @@ Asynchronous:
 ### Responsibility
 
 The User Service manages platform user profiles and relationships between nutrition professionals and clients.
+
+In the current written service map, client profile ownership stays in User Service. The architecture diagram may show a separate client-service as a possible future split. That split should happen only if client management becomes large enough to justify its own service and ADR.
 
 ### Main Capabilities
 
