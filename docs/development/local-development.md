@@ -1,6 +1,6 @@
 # Local Development Environment
 
-This document describes the planned local development environment for the NutriCore platform.
+This document describes the local development environment direction for the NutriCore platform.
 
 The goal is to provide a consistent developer experience for running platform dependencies locally and preparing the system for service-based development.
 
@@ -17,7 +17,7 @@ The local environment should make it easy to:
 
 ## Planned Local Dependencies
 
-NutriCore will use Docker Compose for local infrastructure dependencies.
+NutriCore uses Docker Compose for local infrastructure dependencies.
 
 The initial local environment should include:
 
@@ -130,9 +130,9 @@ Observability should be introduced gradually as services are implemented.
 
 ## Docker Compose Direction
 
-The platform should provide a root-level `docker-compose.yml` for local dependencies.
+The platform provides a root-level `docker-compose.yml` for local dependencies.
 
-Expected direction:
+Expected local development structure:
 
 ```text
 docker-compose.yml
@@ -204,7 +204,6 @@ Ports may change if conflicts appear.
 
 A future infrastructure task should add:
 
-- Root-level `docker-compose.yml`
 - `.env.example`
 - Local setup scripts
 - Health checks
