@@ -31,6 +31,7 @@ NutriCore documentation is organized around architecture, security, development 
 | Document | Description |
 |---|---|
 | [Auth Service Plan](services/auth-service-plan.md) | Initial implementation direction for authentication, tokens, roles, permissions, and security workflows |
+| [User Service Plan](services/user-service-plan.md) | Initial implementation direction for profiles, professional-client relationships, and access validation |
 
 ## Development
 
