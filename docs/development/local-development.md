@@ -151,6 +151,30 @@ The local environment should support:
 - Keeping secrets out of version control
 - Resetting local state when needed
 
+## Helper Scripts
+
+The repository provides simple helper scripts for common local infrastructure tasks.
+
+Start the local environment:
+
+```sh
+./scripts/start-local.sh
+```
+
+Stop the local environment:
+
+```sh
+./scripts/stop-local.sh
+```
+
+Reset local state, including Docker volumes:
+
+```sh
+./scripts/reset-local.sh
+```
+
+The reset script removes local dependency data. Use it when you need a clean local environment.
+
 ## Environment Variables
 
 The repository should provide `.env.example` with safe local defaults.
