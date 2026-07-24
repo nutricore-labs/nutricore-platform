@@ -15,11 +15,11 @@ The local environment should make it easy to:
 - Keep environment setup predictable for contributors
 - Prepare the platform for Docker-based orchestration
 
-## Planned Local Dependencies
+## Local Dependencies
 
 NutriCore uses Docker Compose for local infrastructure dependencies.
 
-The initial local environment should include:
+The initial local environment includes:
 
 | Dependency | Purpose |
 |---|---|
@@ -29,8 +29,6 @@ The initial local environment should include:
 | MinIO | S3-compatible object storage for uploaded files and generated documents |
 | Redis | Token/session/cache direction where needed |
 | MailHog | Local email testing |
-| Prometheus | Metrics collection direction |
-| Grafana | Local observability dashboards direction |
 
 ## PostgreSQL
 
@@ -151,6 +149,38 @@ The local environment should support:
 - Keeping secrets out of version control
 - Resetting local state when needed
 
+## Quick Start
+
+Copy the local environment example:
+
+```sh
+cp .env.example .env
+```
+
+Start the local infrastructure:
+
+```sh
+docker compose up -d
+```
+
+Check running containers:
+
+```sh
+docker compose ps
+```
+
+Stop the local infrastructure:
+
+```sh
+docker compose down
+```
+
+Reset local state, including Docker volumes:
+
+```sh
+docker compose down --volumes --remove-orphans
+```
+
 ## Helper Scripts
 
 The repository provides simple helper scripts for common local infrastructure tasks.
@@ -175,11 +205,31 @@ Reset local state, including Docker volumes:
 
 The reset script removes local dependency data. Use it when you need a clean local environment.
 
+## Local Service URLs
+
+| Service | URL or Address |
+|---|---|
+| PostgreSQL | `localhost:5432` |
+| MongoDB | `localhost:27017` |
+| RabbitMQ | `localhost:5672` |
+| RabbitMQ Management UI | `http://localhost:15672` |
+| MinIO API | `http://localhost:9000` |
+| MinIO Console | `http://localhost:9001` |
+| Redis | `localhost:6379` |
+| MailHog SMTP | `localhost:1025` |
+| MailHog UI | `http://localhost:8025` |
+
 ## Environment Variables
 
-The repository should provide `.env.example` with safe local defaults.
+The repository provides `.env.example` with safe local defaults.
 
 Real secrets must not be committed.
+
+Developers should copy `.env.example` to `.env` before starting the local environment:
+
+```sh
+cp .env.example .env
+```
 
 Expected examples:
 
@@ -210,8 +260,6 @@ Suggested local ports:
 | Redis | 6379 |
 | MailHog SMTP | 1025 |
 | MailHog UI | 8025 |
-| Prometheus | 9090 |
-| Grafana | 3000 |
 
 Ports may change if conflicts appear.
 
@@ -224,12 +272,8 @@ Ports may change if conflicts appear.
 - Local dependencies should match production direction where reasonable
 - Documentation should explain how to start, stop, and reset the environment
 
-## Future Implementation
+## Future Local Infrastructure Work
 
 A future infrastructure task should add:
 
-- `.env.example`
-- Local setup scripts
-- Health checks
 - Basic Prometheus and Grafana configuration
-- Documentation updates
