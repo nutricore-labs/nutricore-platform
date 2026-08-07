@@ -60,6 +60,7 @@ NutriCore documentation is organized around architecture, security, development 
 |---|---|---|
 | [ADR 0001](adr/0001-use-platform-oriented-repository-structure.md) | Accepted | Use a platform-oriented repository structure |
 | [ADR 0002](adr/0002-start-with-modular-boundaries.md) | Accepted | Start with modular boundaries before service extraction |
+| [ADR 0003](adr/0003-defer-client-service-extraction.md) | Accepted | Defer Client Service extraction until the boundary is proven |
 
 ## Documentation Principles
 

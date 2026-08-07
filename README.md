@@ -51,6 +51,7 @@ Service implementation repositories can be added as service boundaries become st
 | [Event-Driven Communication](docs/architecture/event-driven-communication.md) | RabbitMQ direction, event ownership, reliability, retry strategy, and async workflows |
 | [Local Development](docs/development/local-development.md) | Docker-based local development environment |
 | [Nutritionist Dashboard Backend Contract](docs/contracts/nutritionist-dashboard-backend-contract.md) | Planned backend contract for the first dashboard integration |
+| [ADR 0003: Defer Client Service Extraction](docs/adr/0003-defer-client-service-extraction.md) | Decision record for keeping the first client relationship read model in User Service |
 | [Contributing](CONTRIBUTING.md) | Branch naming, commit style, pull requests, code review, and definition of done |
 
 ## Architecture Direction
@@ -115,10 +116,16 @@ NutriCore provides a Docker Compose setup for local infrastructure dependencies.
 
 ```sh
 cp .env.example .env
+../nutricore-api-gateway/mvnw -f ../nutricore-api-gateway/pom.xml package
+../nutricore-auth-service/mvnw -f ../nutricore-auth-service/pom.xml package
+../nutricore-user-service/mvnw -f ../nutricore-user-service/pom.xml package
 docker compose up -d
 docker compose ps
+./scripts/smoke-local.sh
 docker compose down
 ```
+
+The default local setup assumes `nutricore-api-gateway`, `nutricore-auth-service`, and `nutricore-user-service` are checked out next to this repository.
 
 For the full local setup guide, see [Local Development](docs/development/local-development.md).
 

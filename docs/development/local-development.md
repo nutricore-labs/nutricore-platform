@@ -23,6 +23,9 @@ The initial local environment includes:
 
 | Dependency | Purpose |
 |---|---|
+| API Gateway | Local entry point for frontend/backend HTTP requests |
+| Auth Service | Authentication, token issuing, and local identity bootstrap |
+| User Service | User profile and first nutritionist dashboard read APIs |
 | PostgreSQL | Transactional data for core services |
 | MongoDB | Flexible document/message-oriented storage where appropriate |
 | RabbitMQ | Asynchronous communication and background workflows |
@@ -49,6 +52,8 @@ Planned usage:
 Each service should own its schema or database.
 
 Direct cross-service database access is not allowed.
+
+The local Compose setup uses one PostgreSQL container with separate service schemas, so services can run together without sharing Flyway history or tables.
 
 ## MongoDB
 
@@ -130,22 +135,29 @@ Observability should be introduced gradually as services are implemented.
 
 ## Docker Compose Direction
 
-The platform provides a root-level `docker-compose.yml` for local dependencies.
+The platform provides a root-level `docker-compose.yml` for local services and dependencies.
 
 Expected local development structure:
 
 ```text
-docker-compose.yml
-.env.example
-scripts/
-  start-local.sh
-  stop-local.sh
-  reset-local.sh
+nutricore-platform/
+  docker-compose.yml
+  .env.example
+  scripts/
+    start-local.sh
+    stop-local.sh
+    reset-local.sh
+nutricore-api-gateway/
+nutricore-auth-service/
+nutricore-user-service/
 ```
+
+The default Compose build contexts assume the service repositories are checked out next to `nutricore-platform`.
+If your local folder layout is different, update `API_GATEWAY_CONTEXT`, `AUTH_SERVICE_CONTEXT`, and `USER_SERVICE_CONTEXT` in `.env`.
 
 The local environment should support:
 
-- Starting all dependencies with one command
+- Starting the first backend services and dependencies with one command
 - Reusing consistent ports
 - Providing default credentials only for local development
 - Keeping secrets out of version control
@@ -162,6 +174,18 @@ cp .env.example .env
 Start the local infrastructure:
 
 ```sh
+../nutricore-api-gateway/mvnw -f ../nutricore-api-gateway/pom.xml package
+../nutricore-auth-service/mvnw -f ../nutricore-auth-service/pom.xml package
+../nutricore-user-service/mvnw -f ../nutricore-user-service/pom.xml package
+docker compose up -d
+```
+
+On Windows PowerShell, use the service wrapper scripts directly:
+
+```powershell
+..\nutricore-api-gateway\mvnw.cmd -f ..\nutricore-api-gateway\pom.xml package
+..\nutricore-auth-service\mvnw.cmd -f ..\nutricore-auth-service\pom.xml package
+..\nutricore-user-service\mvnw.cmd -f ..\nutricore-user-service\pom.xml package
 docker compose up -d
 ```
 
@@ -170,6 +194,14 @@ Check running containers:
 ```sh
 docker compose ps
 ```
+
+Run the local gateway/auth/dashboard smoke test:
+
+```sh
+./scripts/smoke-local.sh
+```
+
+On Windows, run this script from Git Bash or WSL.
 
 Stop the local infrastructure:
 
@@ -211,6 +243,9 @@ The reset script removes local dependency data. Use it when you need a clean loc
 
 | Service | URL or Address |
 |---|---|
+| API Gateway | `http://localhost:8080` |
+| Auth Service | `http://localhost:8081` |
+| User Service | `http://localhost:8082` |
 | PostgreSQL | `localhost:5432` |
 | MongoDB | `localhost:27017` |
 | RabbitMQ | `localhost:5672` |
@@ -259,6 +294,9 @@ Suggested local ports:
 
 | Service | Port |
 |---|---:|
+| API Gateway | 8080 |
+| Auth Service | 8081 |
+| User Service | 8082 |
 | PostgreSQL | 5432 |
 | MongoDB | 27017 |
 | RabbitMQ | 5672 |
