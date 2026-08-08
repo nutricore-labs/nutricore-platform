@@ -50,6 +50,7 @@ Service implementation repositories can be added as service boundaries become st
 | [API Guidelines](docs/architecture/api-guidelines.md) | REST API conventions, versioning, validation, error format, and review checklist |
 | [Event-Driven Communication](docs/architecture/event-driven-communication.md) | RabbitMQ direction, event ownership, reliability, retry strategy, and async workflows |
 | [Local Development](docs/development/local-development.md) | Docker-based local development environment |
+| [Frontend Integration](frontend/README.md) | English and Ukrainian onboarding guides, current endpoints, and one-command local startup |
 | [Nutritionist Dashboard Backend Contract](docs/contracts/nutritionist-dashboard-backend-contract.md) | Planned backend contract for the first dashboard integration |
 | [ADR 0003: Defer Client Service Extraction](docs/adr/0003-defer-client-service-extraction.md) | Decision record for keeping the first client relationship read model in User Service |
 | [Contributing](CONTRIBUTING.md) | Branch naming, commit style, pull requests, code review, and definition of done |
