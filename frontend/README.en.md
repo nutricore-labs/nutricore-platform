@@ -17,9 +17,17 @@ Install:
 - Docker Desktop with Docker Compose
 - Node.js 20 or newer
 - pnpm 10 or newer
+- JDK 21 (Java 21) — required to build the backend service jars. You do not need a separate Maven install: each service ships the `mvnw` wrapper.
 - Bash through Git Bash, WSL, Linux, or macOS
 
 Docker Desktop must be running before starting the stack.
+
+> **macOS + Homebrew.** The `openjdk@21` formula is keg-only and is not added to PATH automatically. Export `JAVA_HOME` before building the jars (path shown for Apple Silicon; on Intel use `/usr/local/opt/...`):
+>
+> ```bash
+> export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+> export PATH="$JAVA_HOME/bin:$PATH"
+> ```
 
 ## Required Folder Layout
 
@@ -35,6 +43,18 @@ NutriCore/
 ```
 
 The repositories stay separate. `nutricore-platform` is the local orchestration entry point.
+
+## Build the Backend Services (before the first start)
+
+The three Java service Dockerfiles are single-stage — they only copy a prebuilt jar from `target/` (`COPY target/….jar app.jar`). Build the jars for all three services before the first start, and again after any backend code change. `start-local.sh` does **not** do this for you.
+
+```bash
+cd nutricore-auth-service && ./mvnw -DskipTests package && cd ..
+cd nutricore-user-service && ./mvnw -DskipTests package && cd ..
+cd nutricore-api-gateway && ./mvnw -DskipTests package && cd ..
+```
+
+Each service should then contain `target/nutricore-*-0.0.1-SNAPSHOT.jar`. Only after that continue to the start step.
 
 ## One-Command Start
 
@@ -120,6 +140,16 @@ If the script cannot find Node.js or pnpm, verify them in the same Git Bash term
 ```bash
 node --version
 pnpm --version
+```
+
+### Build fails with `COPY target/….jar: no such file or directory`
+
+The backend service jars are not built. Run the [Build the Backend Services](#build-the-backend-services-before-the-first-start) step for all three services, then run `./frontend/start-local.sh` again.
+
+If `./mvnw` cannot find Java or complains about the version, verify JDK 21 in the same terminal:
+
+```bash
+java -version
 ```
 
 ### Gateway health does not become ready

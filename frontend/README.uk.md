@@ -17,9 +17,17 @@
 - Docker Desktop із Docker Compose
 - Node.js 20 або новіший
 - pnpm 10 або новіший
+- JDK 21 (Java 21) — потрібен, щоб зібрати jar-и backend-сервісів. Maven окремо ставити не треба: у кожному сервісі є wrapper `mvnw`.
 - Bash через Git Bash, WSL, Linux або macOS
 
 Перед запуском Docker Desktop має працювати.
+
+> **macOS + Homebrew.** Пакет `openjdk@21` встановлюється як keg-only і не потрапляє в PATH автоматично. Перед збіркою jar-ів експортуй `JAVA_HOME` (шлях для Apple Silicon; на Intel — `/usr/local/opt/...`):
+>
+> ```bash
+> export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+> export PATH="$JAVA_HOME/bin:$PATH"
+> ```
 
 ## Структура папок
 
@@ -35,6 +43,18 @@ NutriCore/
 ```
 
 Репозиторії залишаються окремими. `nutricore-platform` є єдиною точкою локального запуску backend.
+
+## Збірка backend-сервісів (перед першим запуском)
+
+Dockerfile-и трьох Java-сервісів одностадійні — вони лише копіюють уже зібраний jar із папки `target/` (`COPY target/….jar app.jar`). Тому перед першим запуском (і щоразу після зміни коду backend) збери jar-и всіх трьох сервісів. Скрипт `start-local.sh` цього **не** робить.
+
+```bash
+cd nutricore-auth-service && ./mvnw -DskipTests package && cd ..
+cd nutricore-user-service && ./mvnw -DskipTests package && cd ..
+cd nutricore-api-gateway && ./mvnw -DskipTests package && cd ..
+```
+
+Після успішної збірки в кожному сервісі має з'явитися файл `target/nutricore-*-0.0.1-SNAPSHOT.jar`. Лише після цього переходь до запуску.
 
 ## Запуск однією командою
 
@@ -120,6 +140,16 @@ Vite frontend не запущений. Повтори `./frontend/start-local.sh
 ```bash
 node --version
 pnpm --version
+```
+
+### Білд падає з `COPY target/….jar: no such file or directory`
+
+Jar-и backend-сервісів не зібрані. Виконай крок [Збірка backend-сервісів](#збірка-backend-сервісів-перед-першим-запуском) для всіх трьох сервісів, потім повтори `./frontend/start-local.sh`.
+
+Якщо `./mvnw` не знаходить Java або скаржиться на версію, перевір JDK 21 у тому самому терміналі:
+
+```bash
+java -version
 ```
 
 ### Gateway не стає готовим
